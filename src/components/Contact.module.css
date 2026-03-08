@@ -1,0 +1,111 @@
+.section { border-top: 1px solid var(--border); background: var(--bg-card); }
+
+.inner {
+  max-width: 1100px; margin: 0 auto;
+  padding: 6rem 3rem 4rem;
+  display: grid; grid-template-columns: 1fr 380px;
+  gap: 4rem; align-items: start;
+}
+
+.cta { position: relative; }
+.ctaBg {
+  position: absolute; inset: -60px;
+  background: radial-gradient(ellipse 80% 60% at 20% 50%, rgba(91,61,245,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: inline-block; font-family: var(--font-mono);
+  font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--violet); margin-bottom: 1rem;
+}
+.heading {
+  font-family: var(--font-heading); font-size: clamp(2rem,4vw,3rem);
+  font-weight: 700; letter-spacing: -0.04em; line-height: 1.1;
+  color: var(--text-900); margin-bottom: 1.25rem;
+}
+.body { font-size:0.92rem; line-height:1.75; color:var(--text-500); margin-bottom:2.5rem; max-width:480px; }
+
+.channels {
+  display: flex; flex-direction: column; gap: 1px;
+  background: var(--border); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.channel {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.2rem 1.5rem; background: var(--bg-page);
+  transition: background 0.2s; cursor: none;
+}
+.channel:hover { background: var(--bg-soft); }
+.channel:hover .channelCta { opacity:1; transform:translateX(0); }
+
+.channelIcon {
+  width: 42px; height: 42px;
+  background: var(--violet-light); border: 1px solid var(--violet-border);
+  border-radius: 10px; display: grid; place-items: center;
+  color: var(--violet); flex-shrink: 0;
+}
+.channelInfo { flex:1; }
+.channelLabel {
+  display: block; font-family: var(--font-mono); font-size: 0.62rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-400); margin-bottom: 0.2rem;
+}
+.channelValue { font-size:0.88rem; font-weight:500; color:var(--text-900); }
+
+.channelCta {
+  display: flex; align-items: center; gap: 0.35rem;
+  font-family: var(--font-mono); font-size: 0.7rem;
+  color: var(--violet); opacity: 0; transform: translateX(-8px);
+  transition: all 0.2s; white-space: nowrap;
+}
+
+/* Side cards */
+.side { display:flex; flex-direction:column; gap:1rem; }
+
+.eduCard, .lookingCard {
+  background: var(--bg-page); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm);
+}
+
+.eduHead, .lookHead {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 1rem 1.5rem; background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem; font-weight: 600; color: var(--text-700);
+}
+.eduHead svg { color: var(--amber); }
+.lookHead svg { color: var(--violet); }
+
+.eduBody { padding: 1.5rem; }
+.eduDegree { font-size:0.95rem; font-weight:700; color:var(--text-900); margin-bottom:0.3rem; letter-spacing:-0.01em; }
+.eduInst { font-size:0.8rem; color:var(--text-500); margin-bottom:0.2rem; }
+.eduLoc { font-size:0.75rem; color:var(--text-400); margin-bottom:0.8rem; }
+.eduMeta { display:flex; gap:1rem; margin-bottom:0.8rem; }
+.eduYear { font-family:var(--font-mono); font-size:0.7rem; color:var(--text-400); }
+.eduCgpa {
+  font-family:var(--font-mono); font-size:0.7rem; color:var(--amber);
+  background:var(--amber-light); padding:0.15rem 0.5rem;
+  border-radius:99px; border:1px solid var(--amber-border);
+}
+.eduNote { font-size:0.75rem; line-height:1.55; color:var(--text-400); font-style:italic; }
+
+.lookList { list-style:none; padding:1.25rem 1.5rem; display:flex; flex-direction:column; gap:0.75rem; }
+.lookItem { display:flex; align-items:center; gap:0.6rem; font-size:0.82rem; color:var(--text-500); }
+.lookItem svg { flex-shrink:0; }
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border); padding: 1.5rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-400);
+  background: var(--bg-soft);
+}
+
+@media (max-width:900px) { .inner{grid-template-columns:1fr; gap:2.5rem;} }
+@media (max-width:640px) {
+  .inner{padding:4rem 1.25rem 3rem;}
+  .footer{padding:1.25rem; flex-direction:column; gap:0.4rem; text-align:center;}
+  .channelCta{display:none;}
+}

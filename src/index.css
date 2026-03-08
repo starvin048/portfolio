@@ -1,0 +1,69 @@
+:root {
+  /* Base — warm light surfaces */
+  --bg-page:   #f8f6f2;
+  --bg-card:   #ffffff;
+  --bg-soft:   #f2efe9;
+  --bg-subtle: #ece8e0;
+  --bg-muted:  #e4dfd5;
+
+  /* Brand */
+  --violet:        #5b3df5;
+  --violet-mid:    #7c5ff7;
+  --violet-light:  #ede9ff;
+  --violet-border: rgba(91,61,245,0.18);
+
+  --coral:         #f04e2e;
+  --coral-light:   #fff0ec;
+  --coral-border:  rgba(240,78,46,0.18);
+
+  --teal:          #0d9e8a;
+  --teal-light:    #e6f9f6;
+  --teal-border:   rgba(13,158,138,0.18);
+
+  --amber:         #e07b12;
+  --amber-light:   #fff7ed;
+  --amber-border:  rgba(224,123,18,0.18);
+
+  /* Text */
+  --text-900: #1a1410;
+  --text-700: #3d3530;
+  --text-500: #6b6560;
+  --text-400: #9a948e;
+  --text-300: #c4bfba;
+
+  /* Borders */
+  --border:       rgba(0,0,0,0.08);
+  --border-dark:  rgba(0,0,0,0.14);
+
+  /* Fonts */
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-heading: 'Clash Display', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  /* Shadows */
+  --shadow-sm:   0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.05);
+  --shadow-lg:   0 12px 40px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-violet: 0 4px 20px rgba(91,61,245,0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-page);
+  color: var(--text-900);
+  font-family: var(--font-display);
+  overflow-x: hidden;
+  line-height: 1.6;
+  cursor: none;
+}
+
+::selection { background: var(--violet); color: white; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg-soft); }
+::-webkit-scrollbar-thumb { background: var(--violet); border-radius: 99px; }
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: none; }

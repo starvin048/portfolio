@@ -1,0 +1,122 @@
+.section {
+  padding: 6rem 3rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-page);
+  position: relative;
+}
+.section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 55% 40% at 85% 25%, rgba(91,61,245,0.04) 0%, transparent 55%);
+  pointer-events: none;
+}
+.container { max-width:1100px; margin:0 auto; }
+
+.header {
+  margin-bottom: 3rem; display: grid;
+  grid-template-columns: auto 1fr; gap: 0.6rem 3rem; align-items: start;
+}
+.eyebrow {
+  font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.15em;
+  text-transform:uppercase; color:var(--coral);
+  grid-column:1; grid-row:1; padding-top:0.4rem;
+}
+.heading {
+  font-family:var(--font-heading); font-size:clamp(1.8rem,3vw,2.4rem);
+  font-weight:700; letter-spacing:-0.03em; line-height:1.2; color:var(--text-900);
+  grid-column:2; grid-row:1/3;
+}
+.sub { font-size:0.84rem; line-height:1.6; color:var(--text-400); grid-column:1; max-width:220px; }
+
+.grid {
+  display: grid; grid-template-columns: repeat(2,1fr);
+  gap: 1.5px; background: var(--border);
+  border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.card {
+  background: var(--bg-card); padding: 2rem;
+  display: flex; flex-direction: column; gap: 1.2rem;
+  position: relative; overflow: hidden; transition: background 0.22s;
+}
+.card::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--card-grad); opacity: 0; transition: opacity 0.3s; pointer-events: none;
+}
+.card:hover { background: var(--bg-soft); }
+.card:hover::before { opacity: 1; }
+.card::after {
+  content: ''; position: absolute; top:0; left:0; right:0; height:3px;
+  background: linear-gradient(90deg, var(--card-accent), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.card:hover::after { opacity: 1; }
+
+/* Top */
+.cardTop { display:flex; align-items:center; gap:0.75rem; }
+.cardNum {
+  font-family:var(--font-mono); font-size:0.72rem; font-weight:600;
+  color:var(--card-text, var(--violet));
+  background:var(--card-bg, var(--violet-light));
+  width:30px; height:30px; border-radius:6px; display:grid; place-items:center; flex-shrink:0;
+}
+.cardMeta { flex:1; display:flex; flex-direction:column; gap:0.1rem; }
+.client { font-size:0.72rem; color:var(--text-400); }
+.period { font-family:var(--font-mono); font-size:0.65rem; color:var(--text-300); }
+
+.status {
+  font-family:var(--font-mono); font-size:0.62rem; letter-spacing:0.06em;
+  padding:0.25rem 0.65rem; border-radius:99px; border:1px solid; white-space:nowrap; flex-shrink:0;
+}
+
+/* Name */
+.name {
+  font-family:var(--font-heading); font-size:1.5rem; font-weight:700;
+  color:var(--text-900); letter-spacing:-0.03em; line-height:1.1;
+}
+.tagline { font-size:0.82rem; color:var(--text-400); font-style:italic; margin-top:-0.6rem; }
+
+/* Problem/Solution */
+.psGrid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; }
+.psBox {
+  background: var(--bg-soft); border:1px solid var(--border);
+  border-radius:8px; padding:0.9rem;
+}
+.psLabel {
+  display:flex; align-items:center; gap:0.4rem;
+  font-family:var(--font-mono); font-size:0.62rem;
+  letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--text-400); margin-bottom:0.5rem;
+}
+.psText { font-size:0.77rem; line-height:1.6; color:var(--text-500); }
+
+/* Highlights */
+.highlights { list-style:none; display:flex; flex-direction:column; gap:0.55rem; flex:1; }
+.hl { display:flex; align-items:flex-start; gap:0.65rem; font-size:0.8rem; line-height:1.55; color:var(--text-500); }
+.hlDot {
+  width:5px; height:5px; border-radius:50%;
+  background:var(--card-accent, var(--violet));
+  flex-shrink:0; margin-top:0.45em;
+}
+
+/* Footer */
+.cardFoot { padding-top:1rem; border-top:1px solid var(--border); margin-top:auto; }
+.techRow { display:flex; flex-wrap:wrap; gap:0.4rem; }
+.tech {
+  font-family:var(--font-mono); font-size:0.65rem;
+  padding:0.22rem 0.6rem; background:var(--bg-soft);
+  border:1px solid var(--border); color:var(--text-400);
+  border-radius:99px; letter-spacing:0.02em; transition:all 0.2s;
+}
+.card:hover .tech { border-color:var(--card-border, rgba(91,61,245,0.2)); color:var(--card-text, var(--violet)); }
+
+@media (max-width:900px) {
+  .grid{grid-template-columns:1fr;}
+  .psGrid{grid-template-columns:1fr;}
+  .header{grid-template-columns:1fr;}
+  .sub{max-width:none;}
+  .heading{grid-column:1; grid-row:2;}
+  .eyebrow{grid-column:1;}
+}
+@media (max-width:640px) { .section{padding:4rem 1.25rem;} .card{padding:1.5rem;} }

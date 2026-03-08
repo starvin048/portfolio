@@ -1,0 +1,64 @@
+.section {
+  padding: 6rem 3rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-page);
+  position: relative;
+}
+.section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 50% 50% at 15% 60%, rgba(13,158,138,0.04) 0%, transparent 55%);
+  pointer-events: none;
+}
+.container { max-width:1100px; margin:0 auto; }
+
+.header {
+  display: grid; grid-template-columns: auto 1fr;
+  gap: 0.5rem 3rem; margin-bottom: 3rem; align-items: start;
+}
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--teal);
+  grid-column:1; grid-row:1; padding-top:0.35rem;
+}
+.heading {
+  font-family: var(--font-heading); font-size: clamp(1.8rem,3vw,2.4rem);
+  font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; color: var(--text-900);
+  grid-column:2; grid-row: 1/3;
+}
+.sub { font-size:0.86rem; line-height:1.6; color:var(--text-400); grid-column:1; max-width:220px; }
+
+.grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.card {
+  background: var(--bg-card); padding: 1.75rem;
+  display: flex; flex-direction: column; gap: 1rem;
+  transition: background 0.22s; cursor: default;
+}
+.card:hover { background: var(--bg-soft); }
+
+.cardTop { display:flex; align-items:center; gap:0.9rem; }
+.icon { width:40px; height:40px; border-radius:10px; display:grid; place-items:center; font-size:1rem; flex-shrink:0; }
+.area { font-size:0.9rem; font-weight:700; color:var(--text-900); letter-spacing:-0.01em; }
+.summary { font-size:0.78rem; line-height:1.65; color:var(--text-400); flex:1; }
+.items { display:flex; flex-wrap:wrap; gap:0.4rem; }
+.tag {
+  font-family:var(--font-mono); font-size:0.65rem;
+  padding:0.25rem 0.6rem; border-radius:99px; border:1px solid; letter-spacing:0.02em;
+  transition: opacity 0.2s;
+}
+
+@media (max-width:900px) {
+  .grid{grid-template-columns:repeat(2,1fr);}
+  .header{grid-template-columns:1fr;}
+  .sub{max-width:none;}
+  .heading{grid-column:1; grid-row:2;}
+}
+@media (max-width:580px) {
+  .grid{grid-template-columns:1fr;}
+  .section{padding:4rem 1.25rem;}
+}
